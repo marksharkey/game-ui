@@ -6,6 +6,16 @@ Shared React components and styles used by the PrecisionPros game frontends.
 
 Keep game branding, status pages, buttons, and responsive layout consistent. Game-specific behavior stays in each game repository; reusable presentation and routines belong here.
 
+## Headers for new games
+
+| Player screen | Header and navigation |
+| --- | --- |
+| Start or difficulty selection, active puzzle, pause, resume, practice and in-game results | Use the shared `GameBrand` in a compact game header. EventPro’s play screen pairs the badge and wordmark with How to Play, the game’s Leaderboard and a signed-in Games Hub link. Keep the board and its controls close to this header on phones. |
+| How to Play | Use the game header and put the instructions title in the page content. |
+| Leaderboard | Use the shared leaderboard layout and its titled `GameHeader`. The full row of cross-game Play/LB shortcuts comes from the Hub. |
+
+Choose the header by screen when several screens share a template or URL. Before launch, enter from the signed-in Hub and compare **play with play** and **leaderboard with leaderboard** on desktop and phone. Start a real board, pause and resume it where supported, and follow the header links. Check that gameplay has its compact navigation, the leaderboard shows the Hub shortcuts, and returning to the Hub keeps the session.
+
 ## Release procedure
 
 1. Run the package tests/build checks in each consuming game.
