@@ -124,16 +124,36 @@ function useHubGameLinks({ contextUrl = hubContextUrl(), currentGameKey, playerN
     const played = entry.leaderboard_ready === true;
     const target = new URL(played ? entry.leaderboard_url : entry.play_url);
     if (playerName) target.searchParams.set('player_name', playerName);
-    return { key: entry.key, letter: entry.badge, color: entry.accent, played, href: withHubToken(target.toString()) };
+    return { key: entry.key, name: entry.name || entry.key, letter: entry.badge, color: entry.accent, played, href: withHubToken(target.toString()) };
   });
   return { links, ready: context !== null, failed };
+}
+
+// Use the Hub destination supplied by the game, including its local development URL.
+function mountFamilyHubLink(href) {
+  const masthead = document.querySelector('.pp-family');
+  if (!masthead || !href || masthead.querySelector('.pp-family-hub-link')) return;
+  const link = document.createElement('a');
+  link.className = 'pp-family-hub-link';
+  link.textContent = 'Games Hub';
+  link.href = withHubToken(href);
+  link.referrerPolicy = 'no-referrer';
+  masthead.appendChild(link);
+}
+
+function CompactNavigation({ homeHref }) {
+  return h('nav', { className: 'pp-game-compact-nav', 'aria-label': 'Game navigation' },
+    window.location.pathname !== '/leaderboard' && h('a', { href: '/leaderboard' }, 'Leaderboard'),
+    window.location.pathname !== '/how-to-play' && h('a', { href: '/how-to-play' }, 'How to play'),
+    homeHref && h('a', { href: withHubToken(homeHref) }, 'Games Hub')
+  );
 }
 
 function HubGameShortcuts({ currentGameKey, contextUrl, playerName = '', homeHref, homeLabel = '← Games Hub' }) {
   const { links, failed } = useHubGameLinks({ contextUrl, currentGameKey, playerName });
   return h(React.Fragment, null,
     h('nav', { className: 'pp-game-header-links', 'aria-label': 'Games' },
-      links.map((link) => h('a', { key: link.key, href: link.href, className: 'pp-game-link', 'data-game': link.key, style: { '--pp-link-color': link.color } },
+      links.map((link) => h('a', { key: link.key, href: link.href, className: 'pp-game-link', 'aria-label': link.name + (link.played ? ' leaderboard' : ' play'), 'data-game': link.key, style: { '--pp-link-color': link.color } },
         h('b', null, link.letter), h('span', null, link.played ? 'LB' : 'Play')
       )),
       failed && h('span', { role: 'status' }, 'Game shortcuts unavailable. Open Games Hub to continue.')
@@ -144,10 +164,10 @@ function HubGameShortcuts({ currentGameKey, contextUrl, playerName = '', homeHre
   );
 }
 
-function GameHeader({ game, currentGameKey, homeHref, homeLabel = '← Games Hub', title = '', contextUrl }) {
+function GameHeader({ game, compact = false, currentGameKey, homeHref, homeLabel = '← Games Hub', title = '', contextUrl }) {
   return h('header', { className: 'pp-game-header', style: { '--pp-accent': game.accent } },
     h('div', { className: 'pp-game-header-top' }, h(GameBrand, { game, size: 'header' }), title && h('h1', null, title)),
-    h(HubGameShortcuts, { currentGameKey: currentGameKey || game.key, homeHref, homeLabel, contextUrl })
+    compact ? h(CompactNavigation, { homeHref }) : h(HubGameShortcuts, { currentGameKey: currentGameKey || game.key, homeHref, homeLabel, contextUrl })
   );
 }
 
@@ -181,7 +201,7 @@ function AlreadyPlayedPage({ game, title = 'You already played today!', message 
           detail && h('p', { className: 'pp-status-detail' }, detail),
           h('div', { className: 'pp-status-actions' },
             leaderboardHref && h('a', { className: 'pp-status-primary', href: leaderboardHref }, 'View Leaderboard'),
-            homeHref && h('a', { className: 'pp-status-secondary', href: withHubToken(homeHref) }, 'Home')
+            homeHref && h('a', { className: 'pp-status-secondary', href: withHubToken(homeHref) }, 'Games Hub')
           )
         )
       )
@@ -213,4 +233,4 @@ function LeaderboardFrame({ game, title = 'Leaderboard', links = [], currentGame
   );
 }
 
-module.exports = { HubGameShortcuts, useHubGameLinks, AlreadyPlayedPage, GameBrand, GameHeader, DateSelector, PrePlayBanner, LeaderboardFooter, LeaderboardPanel, LeaderboardFrame, formatLeaderboardDate, getHubToken, hubHeaders, fetchHasPlayedToday, fetchGameStatuses };
+module.exports = { mountFamilyHubLink, CompactNavigation, HubGameShortcuts, useHubGameLinks, AlreadyPlayedPage, GameBrand, GameHeader, DateSelector, PrePlayBanner, LeaderboardFooter, LeaderboardPanel, LeaderboardFrame, formatLeaderboardDate, getHubToken, hubHeaders, fetchHasPlayedToday, fetchGameStatuses };
