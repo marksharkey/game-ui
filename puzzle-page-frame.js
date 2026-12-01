@@ -1,12 +1,11 @@
 const React = require('react');
+const DateLabel = require('./date-label');
+const { todayInArizona } = require('./puzzle-date');
 const h = React.createElement;
 
 function PuzzlePageFrame({ game, date, dateLabel, tagline = game.tagline, children, firstLink, heading,
   leaderboardHref = '/leaderboard', extraLinks, showNavigation = true }) {
-  const day = date ? new Date(date + 'T12:00:00Z') : new Date();
-  const displayDate = dateLabel || day.toLocaleDateString('en-US', {
-    month: 'numeric', day: 'numeric', year: 'numeric', timeZone: 'America/Phoenix',
-  });
+  const displayDate = dateLabel || h(DateLabel, { date: date || todayInArizona() });
   return h('section', { className: 'pp-opening', style: { '--opening-accent': game.accent } },
     heading || h('div', { className: 'pp-opening-heading' },
       h('div', { className: 'pp-opening-brand' },

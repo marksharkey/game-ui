@@ -1,4 +1,5 @@
 const React = require('react');
+const { formatPuzzleDate } = require('./puzzle-date');
 const BoardHeading = require('./board-heading');
 const familyTitleBar = require('./family-title-bar');
 require('./styles.css');
@@ -54,7 +55,7 @@ async function fetchHasPlayedToday(endpoint, playerName = '') {
 
 function formatLeaderboardDate(value) {
   if (!value) return 'Today';
-  return new Date(`${value}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  return formatPuzzleDate(value);
 }
 
 function GameBrand({ game, size = 'header', markOnly = false, className = '' }) {

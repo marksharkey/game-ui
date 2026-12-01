@@ -1,6 +1,7 @@
 const React = require('react');
 const BoardHeading = require('./board-heading');
 const Frame = require('./puzzle-page-frame');
+const { formatPuzzleDate } = require('./puzzle-date');
 const h = React.createElement;
 
 function PracticeFrame({ game, date, dateLabel, playing = false, children }) {
@@ -29,7 +30,7 @@ function PracticePage({ game, puzzles, Board }) {
       } }, h('p', null, 'Play a past puzzle. Practice results stay off the leaderboard.'),
       h('label', null, 'Practice puzzle', h('select', { value: choice, onChange: e => setChoice(e.target.value) },
         puzzles.map(p => h('option', { key: p.date, value: p.date },
-          new Date(p.date + 'T12:00:00Z').toLocaleDateString('en-US', {timeZone:'America/Phoenix'}) + ' · ' + p.format)))),
+          formatPuzzleDate(p.date, true) + ' · ' + p.format)))),
       h('div', { className: 'pp-opening-action' }, h('button', { type: 'submit' }, 'Start practice')))));
 }
 

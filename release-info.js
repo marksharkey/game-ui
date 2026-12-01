@@ -3,7 +3,7 @@ function releaseDetails(info, dev) {
   if (!info || !info.id || !info.at) return null;
   const date = new Date(info.at);
   if (!Number.isFinite(date.getTime())) return null;
-  const day = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'America/Phoenix' });
+  const day = date.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', timeZone: 'America/Phoenix' });
   const label = dev ? 'Dev build' : info.deployed ? 'Updated' : 'Built';
   return { label: label + ' ' + day + ' · #' + info.id, timestamp: date.toISOString(), commit: info.commit };
 }
