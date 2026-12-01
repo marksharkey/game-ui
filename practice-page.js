@@ -1,9 +1,10 @@
 const React = require('react');
+const BoardHeading = require('./board-heading');
 const Frame = require('./puzzle-page-frame');
 const h = React.createElement;
 
 function PracticeFrame({ game, date, dateLabel, children }) {
-  return h(Frame, { game, date, dateLabel,
+  return h(Frame, { game, tagline: '', heading: h(BoardHeading, { game, date, dateLabel, practice: true }),
     firstLink: h('a', { href: '/' }, 'Back to puzzle'),
     extraLinks: h('a', { href: '/how-to-play' }, 'How to play'),
   }, h('h2', { className: 'pp-how-to-title' }, 'Practice'),

@@ -61,3 +61,26 @@
 }
 .pp-locked-leaderboard a { display: inline-flex; align-items: center; }
 .pp-locked-leaderboard a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.pp-board-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-width: 0; box-sizing: border-box; padding: 6px 0;
+  color: #22312c; text-align: left; font-family: system-ui, sans-serif;
+}
+.pp-board-heading .pp-board-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pp-board-heading .pp-board-icon {
+  display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 7px;
+  background: var(--board-accent); color: white; font: 800 1rem/1 system-ui, sans-serif;
+}
+.pp-board-heading .pp-board-brand h1 {
+  margin: 0; padding: 0; color: #22312c; white-space: nowrap;
+  font: 650 clamp(1.1rem, 4.5vw, 1.5rem)/1.15 system-ui, sans-serif; letter-spacing: -.04em;
+}
+.pp-board-heading .pp-board-brand h1 span { color: color-mix(in srgb, var(--board-accent) 75%, #17241d); font-weight: 850; }
+.pp-board-heading .pp-board-meta { text-align: right; color: #53635c; font: 500 .85rem/1.35 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.pp-board-heading .pp-board-meta time { white-space: nowrap; }
+@media (max-width: 370px) {
+  .pp-board-heading .pp-board-brand { gap: 5px; }
+  .pp-board-heading .pp-board-icon { flex-basis: 26px; height: 26px; font-size: .8rem; }
+  .pp-board-heading .pp-board-meta { font-size: .75rem; }
+}

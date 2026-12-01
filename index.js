@@ -1,4 +1,5 @@
 const React = require('react');
+const BoardHeading = require('./board-heading');
 const familyTitleBar = require('./family-title-bar');
 require('./styles.css');
 
@@ -170,9 +171,9 @@ function HubGameShortcuts({ currentGameKey, contextUrl, playerName = '', homeHre
   );
 }
 
-function GameHeader({ game, compact = false, currentGameKey, homeHref, homeLabel = '← Games Hub', title = '', contextUrl }) {
+function GameHeader({ game, boardDate, compact = false, currentGameKey, homeHref, homeLabel = '← Games Hub', title = '', contextUrl }) {
   return h('header', { className: 'pp-game-header', style: { '--pp-accent': game.accent } },
-    h('div', { className: 'pp-game-header-top' }, h(GameBrand, { game, size: 'header' }), title && h('h1', null, title)),
+    boardDate ? h(BoardHeading, { game, date: boardDate }) : h('div', { className: 'pp-game-header-top' }, h(GameBrand, { game, size: 'header' }), title && h('h1', null, title)),
     compact ? h(CompactNavigation, { homeHref }) : h(HubGameShortcuts, { currentGameKey: currentGameKey || game.key, homeHref, homeLabel, contextUrl })
   );
 }
@@ -230,4 +231,4 @@ function LeaderboardFrame({ game, title = 'Leaderboard', links = [], currentGame
   );
 }
 
-module.exports = { ...require('./practice-page'), HowToPlayPage: require('./how-to-play-page'), OpeningPage: require('./opening-page'), OpeningChoices: require('./opening-choices'), mountFamilyHubLink, CompactNavigation, HubGameShortcuts, useHubGameLinks, AlreadyPlayedPage, GameBrand, GameHeader, DateSelector, PrePlayBanner, LeaderboardFooter, LeaderboardPanel, LeaderboardFrame, formatLeaderboardDate, getHubToken, hubHeaders, fetchHasPlayedToday, fetchGameStatuses };
+module.exports = { BoardHeading, ...require('./practice-page'), HowToPlayPage: require('./how-to-play-page'), OpeningPage: require('./opening-page'), OpeningChoices: require('./opening-choices'), mountFamilyHubLink, CompactNavigation, HubGameShortcuts, useHubGameLinks, AlreadyPlayedPage, GameBrand, GameHeader, DateSelector, PrePlayBanner, LeaderboardFooter, LeaderboardPanel, LeaderboardFrame, formatLeaderboardDate, getHubToken, hubHeaders, fetchHasPlayedToday, fetchGameStatuses };

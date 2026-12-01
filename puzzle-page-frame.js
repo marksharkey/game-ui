@@ -1,14 +1,14 @@
 const React = require('react');
 const h = React.createElement;
 
-function PuzzlePageFrame({ game, date, dateLabel, tagline = game.tagline, children, firstLink,
+function PuzzlePageFrame({ game, date, dateLabel, tagline = game.tagline, children, firstLink, heading,
   leaderboardHref = '/leaderboard', extraLinks }) {
   const day = date ? new Date(date + 'T12:00:00Z') : new Date();
   const displayDate = dateLabel || day.toLocaleDateString('en-US', {
     month: 'numeric', day: 'numeric', year: 'numeric', timeZone: 'America/Phoenix',
   });
   return h('section', { className: 'pp-opening', style: { '--opening-accent': game.accent } },
-    h('div', { className: 'pp-opening-heading' },
+    heading || h('div', { className: 'pp-opening-heading' },
       h('div', { className: 'pp-opening-brand' },
         h('span', { className: 'pp-opening-badge', 'aria-hidden': true, style: { color: game.badgeColor } }, game.badge),
         h('h1', null, game.wordmarkMain || game.name,
