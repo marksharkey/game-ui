@@ -1,0 +1,31 @@
+.pp-family {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  width: 100%;
+  padding: .45rem 1rem;
+  color: #152437;
+  background: #fff;
+  border-bottom: 1px solid #dce4e8;
+  font: 400 .8125rem/1.25 system-ui, sans-serif;
+  text-align: left;
+}
+.pp-family .pp-family-mark { display: block; flex: none; height: 2rem; width: auto; }
+.pp-family .pp-family-name {
+  display: block;
+  margin: 0;
+  color: inherit;
+  font: 700 1rem/1.25 system-ui, sans-serif;
+  letter-spacing: -.025em;
+}
+.pp-family .pp-family-tagline { display: block; color: #405566; font: 400 .8125rem/1.25 system-ui, sans-serif; letter-spacing: normal; }
+.pp-family-hub { padding-block: 1.25rem; }
+.pp-family-hub .pp-family-mark { height: 3rem; }
+.pp-family-hub .pp-family-name { font-size: clamp(1.25rem, 5vw, 1.9rem); }
+.pp-family-hub .pp-family-tagline { font-size: .9375rem; }
+
+@media (max-width: 360px) {
+  .pp-family { gap: .35rem; padding-inline: .4rem; flex-wrap: wrap; }
+}

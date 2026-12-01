@@ -6,6 +6,18 @@ Shared React components and styles used by the PrecisionPros game frontends.
 
 Keep game branding, status pages, buttons, and responsive layout consistent. Game-specific behavior stays in each game repository; reusable presentation and routines belong here.
 
+## Family title bar
+
+Render the title bar once in the page shell, above the game root. The title bar
+bundles the GridPro mark, family name and tagline. React Scripts templates use
+`<%= require('@precisionpros/game-ui/family-title-bar')() %>`. For a static
+or Django page, render the same module during the frontend build. The shared
+UI stylesheet includes the title-bar styles. A shell using only the title bar
+can import `@precisionpros/game-ui/family-title-bar.css` directly.
+
+Call `mountFamilyHubLink(hubUrl)` in the game entry point to keep the player's
+signed-in link. The Hub landing page uses `{ hub: true }` for its larger heading.
+
 ## Headers for new games
 
 | Player screen | Header and navigation |
