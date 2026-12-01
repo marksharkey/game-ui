@@ -1,7 +1,7 @@
 const React = require('react');
 const h = React.createElement;
 
-function OpeningPage({ game, date, dateLabel, difficulty, tagline, objective, edition, children, note, action,
+function OpeningPage({ game, date, dateLabel, tagline, objective, highlight, children, note, action,
   help = h('a', { href: '/how-to-play' }, 'How to play'), extraLinks }) {
   const day = date ? new Date(date + 'T12:00:00Z') : new Date();
   const displayDate = dateLabel || day.toLocaleDateString('en-US', {
@@ -14,10 +14,12 @@ function OpeningPage({ game, date, dateLabel, difficulty, tagline, objective, ed
         h('h1', null, game.wordmarkMain || game.name,
           game.name.startsWith(game.wordmarkMain + ' ') && ' ',
           h('span', null, game.wordmarkAccent), game.wordmarkSuffix && h('wbr'), game.wordmarkSuffix)),
-      h('div', { className: 'pp-opening-meta' }, displayDate, difficulty && h('strong', null, difficulty))),
+      h('div', { className: 'pp-opening-meta' }, displayDate)),
     tagline && h('p', { className: 'pp-opening-tagline' }, tagline),
     h('p', { className: 'pp-opening-objective' }, objective),
-    edition && h('div', { className: 'pp-opening-edition' }, edition),
+    highlight && h('aside', { className: 'pp-opening-highlight', 'aria-label': highlight.title },
+      h('strong', null, highlight.icon && h('span', { 'aria-hidden': true }, highlight.icon + ' '), highlight.title),
+      h('p', null, highlight.description)),
     children,
     note && h('p', { className: 'pp-opening-note' }, note),
     action && h('div', { className: 'pp-opening-action' }, action),

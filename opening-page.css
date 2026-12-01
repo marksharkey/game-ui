@@ -22,10 +22,10 @@
 .pp-opening .pp-opening-brand h1 { margin: 0; color: #22312c; font: 650 clamp(1.55rem, 5vw, 2.1rem)/1.15 system-ui, sans-serif; letter-spacing: -.04em; }
 .pp-opening-brand h1 span { color: color-mix(in srgb, var(--opening-accent) 78%, #17241d); font-weight: 850; }
 .pp-opening .pp-opening-meta { display: grid; justify-items: end; gap: 3px; margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: #53635c; font-size: .9rem; }
-.pp-opening-meta strong { border-radius: 4px; background: #edf1ee; padding: 1px 7px; text-transform: capitalize; }
 .pp-opening .pp-opening-objective { margin: 20px 0 16px; font-size: 1.1rem; line-height: 1.5; color: #23332d; }
-.pp-opening .pp-opening-edition { border-left: 3px solid var(--opening-accent); background: #f4f6f4; padding: 10px 14px; margin: 14px 0; }
-.pp-opening-edition > strong:first-child { display: block; }
+.pp-opening .pp-opening-highlight { border-left: 3px solid var(--opening-accent); background: #f4f6f4; padding: 10px 14px; margin: 14px 0; }
+.pp-opening .pp-opening-highlight > strong { display: block; font: 700 1rem/1.4 system-ui, sans-serif; color: #23332d; }
+.pp-opening .pp-opening-highlight > p { margin: 3px 0 0; font: 400 1rem/1.5 system-ui, sans-serif; color: #23332d; }
 .pp-opening .pp-opening-note { margin: 14px 0; color: #515f58; font-size: .9rem; }
 .pp-opening .pp-opening-action > button {
   display: block; width: 100%; min-height: 46px; border: 0; border-radius: 7px;

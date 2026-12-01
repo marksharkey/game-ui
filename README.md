@@ -12,8 +12,11 @@ Use `OpeningPage` for a fresh daily puzzle. Supply the game brand, a short tagli
 the puzzle date, a one-sentence objective, the timing or scoring consequence,
 and the game's existing Start or Resume control. The component supplies How to
 play and Leaderboard. Use `OpeningChoices` for a mode or difficulty picker,
-with one primary action for the selected puzzle. Read special rules and published
-difficulty from the puzzle being opened. A missing rating leaves that space empty.
+with one primary action for the selected puzzle. Keep the date alone in the upper-right corner.
+For a published rating or special rule, pass one `highlight` with a bold `title`,
+a one-sentence `description`, and an optional meaningful `icon`. The shared
+card places it below the objective. Omit it on ordinary, unrated days.
+Explain selectable modes inside the choices themselves.
 Keep signed-in account controls and standings outside the opening card.
 
 ## Family title bar
