@@ -177,12 +177,12 @@ function GameHeader({ game, compact = false, currentGameKey, homeHref, homeLabel
   );
 }
 
-function DateSelector({ dateLabel, onPrevious, onNext, onToday, showToday = false }) {
+function DateSelector({ dateLabel, onPrevious, onNext, onToday, showToday = false, disabled = false }) {
   return h('div', { className: 'pp-date-selector' },
-    h('button', { type: 'button', onClick: onPrevious }, 'Prev'),
+    h('button', { type: 'button', disabled: disabled || !onPrevious, onClick: onPrevious }, 'Prev'),
     h('strong', null, dateLabel),
-    h('button', { type: 'button', onClick: onNext }, 'Next'),
-    showToday && h('button', { type: 'button', onClick: onToday }, 'Today')
+    h('button', { type: 'button', disabled: disabled || !onNext || (Boolean(onToday) && !showToday), onClick: onNext }, 'Next'),
+    showToday && h('button', { type: 'button', disabled, onClick: onToday }, 'Today')
   );
 }
 

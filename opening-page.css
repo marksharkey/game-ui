@@ -35,7 +35,7 @@
 }
 .pp-opening .pp-opening-action > button:disabled { opacity: .65; cursor: default; }
 .pp-opening .pp-opening-links { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: flex-start; gap: 0 20px; border-top: 1px solid #e0e5e2; padding-top: 8px; margin-top: 20px; }
-.pp-opening .pp-opening-links :is(a, button, summary) { display: inline-block; background: transparent; border: none; color: #344f42; cursor: pointer; padding: 8px 0; font: 650 .9rem/1.4 system-ui, sans-serif; text-decoration: underline; text-underline-offset: .2em; }
+.pp-opening .pp-opening-links :is(a, button, summary) { display: inline-block; background: transparent; border: none; color: #344f42; cursor: pointer; min-height: 44px; box-sizing: border-box; padding: 12px 0; font: 650 .9rem/1.4 system-ui, sans-serif; text-decoration: underline; text-underline-offset: .2em; }
 .pp-opening :focus-visible { outline: 3px solid #286798; outline-offset: 3px; }
 
 .pp-opening .pp-opening-tagline { margin: 8px 0 0; color: #415249; font: 500 1rem/1.4 system-ui, sans-serif; }
