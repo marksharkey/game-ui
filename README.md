@@ -16,7 +16,8 @@ UI stylesheet includes the title-bar styles. A shell using only the title bar
 can import `@precisionpros/game-ui/family-title-bar.css` directly.
 
 Call `mountFamilyHubLink(hubUrl)` in the game entry point to keep the player's
-signed-in link. The Hub landing page uses `{ hub: true }` for its larger heading.
+signed-in link. This also inserts the standard title bar when a new game’s
+page shell has no banner yet. The Hub landing page uses `{ hub: true }` for its larger heading.
 
 ## Headers for new games
 

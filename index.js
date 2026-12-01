@@ -1,4 +1,5 @@
 const React = require('react');
+const familyTitleBar = require('./family-title-bar');
 require('./styles.css');
 
 const h = React.createElement;
@@ -131,8 +132,13 @@ function useHubGameLinks({ contextUrl = hubContextUrl(), currentGameKey, playerN
 
 // Use the Hub destination supplied by the game, including its local development URL.
 function mountFamilyHubLink(href) {
-  const masthead = document.querySelector('.pp-family');
-  if (!masthead || !href || masthead.querySelector('.pp-family-hub-link')) return;
+  if (!href) return;
+  let masthead = document.querySelector('.pp-family');
+  if (!masthead) {
+    document.body.insertAdjacentHTML('afterbegin', familyTitleBar());
+    masthead = document.body.firstElementChild;
+  }
+  if (masthead.querySelector('.pp-family-hub-link')) return;
   const link = document.createElement('a');
   link.className = 'pp-family-hub-link';
   link.textContent = 'Games Hub';
