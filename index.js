@@ -239,4 +239,4 @@ function LeaderboardFrame({ game, title = 'Leaderboard', links = [], currentGame
   );
 }
 
-module.exports = { mountFamilyHubLink, CompactNavigation, HubGameShortcuts, useHubGameLinks, AlreadyPlayedPage, GameBrand, GameHeader, DateSelector, PrePlayBanner, LeaderboardFooter, LeaderboardPanel, LeaderboardFrame, formatLeaderboardDate, getHubToken, hubHeaders, fetchHasPlayedToday, fetchGameStatuses };
+module.exports = { OpeningPage: require('./opening-page'), mountFamilyHubLink, CompactNavigation, HubGameShortcuts, useHubGameLinks, AlreadyPlayedPage, GameBrand, GameHeader, DateSelector, PrePlayBanner, LeaderboardFooter, LeaderboardPanel, LeaderboardFrame, formatLeaderboardDate, getHubToken, hubHeaders, fetchHasPlayedToday, fetchGameStatuses };
