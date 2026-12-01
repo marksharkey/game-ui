@@ -227,10 +227,10 @@ function LeaderboardPanel({ game, subtitle, dateSelector, children }) {
   );
 }
 
-function LeaderboardFrame({ game, title = 'Leaderboard', links = [], currentGameKey, homeHref, homeLabel = '← Games Hub', dateSelector, showPrePlayBanner = false, playHref, howToPlayHref, children }) {
+function LeaderboardFrame({ game, title = 'Leaderboard', links = [], currentGameKey, dateSelector, showPrePlayBanner = false, playHref, howToPlayHref, children }) {
   return h('main', { className: 'pp-leaderboard-page', style: { '--pp-accent': game.accent } },
     h('div', { className: 'pp-leaderboard-container' },
-      h(GameHeader, { game, title, links, currentGameKey, homeHref, homeLabel }),
+      h(GameHeader, { game, title, links, currentGameKey }),
       dateSelector,
       showPrePlayBanner && h(PrePlayBanner, { game, playHref, howToPlayHref }),
       children,
