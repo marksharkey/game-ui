@@ -6,6 +6,16 @@ Shared React components and styles used by the PrecisionPros game frontends.
 
 Keep game branding, status pages, buttons, and responsive layout consistent. Game-specific behavior stays in each game repository; reusable presentation and routines belong here.
 
+## Daily opening page
+
+Use `OpeningPage` for a fresh daily puzzle. Supply the game brand, a short tagline,
+the puzzle date, a one-sentence objective, the timing or scoring consequence,
+and the game's existing Start or Resume control. The component supplies How to
+play and Leaderboard. Use `OpeningChoices` for a mode or difficulty picker,
+with one primary action for the selected puzzle. Read special rules and published
+difficulty from the puzzle being opened. A missing rating leaves that space empty.
+Keep signed-in account controls and standings outside the opening card.
+
 ## Family title bar
 
 Render the title bar once in the page shell, above the game root. The title bar

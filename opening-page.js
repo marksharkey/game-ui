@@ -1,7 +1,7 @@
 const React = require('react');
 const h = React.createElement;
 
-function OpeningPage({ game, date, dateLabel, difficulty, objective, edition, children, note, action,
+function OpeningPage({ game, date, dateLabel, difficulty, tagline, objective, edition, children, note, action,
   help = h('a', { href: '/how-to-play' }, 'How to play'), extraLinks }) {
   const day = date ? new Date(date + 'T12:00:00Z') : new Date();
   const displayDate = dateLabel || day.toLocaleDateString('en-US', {
@@ -13,6 +13,7 @@ function OpeningPage({ game, date, dateLabel, difficulty, objective, edition, ch
       h('h1', null, game.wordmarkMain || game.name,
         game.name.startsWith(game.wordmarkMain + ' ') && ' ',
         h('span', null, game.wordmarkAccent), game.wordmarkSuffix)),
+    tagline && h('p', { className: 'pp-opening-tagline' }, tagline),
     h('p', { className: 'pp-opening-meta' }, displayDate, difficulty && h('strong', null, difficulty)),
     h('p', { className: 'pp-opening-objective' }, objective),
     edition && h('div', { className: 'pp-opening-edition' }, edition),
