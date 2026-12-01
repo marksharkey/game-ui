@@ -1,3 +1,4 @@
+const { ConfirmButton } = require('./confirm-action');
 const React = require('react');
 const BoardHeading = require('./board-heading');
 const ResultPage = require('./result-page');
@@ -29,7 +30,7 @@ function PracticePage({ game, puzzles, Board, renderReview }) {
         h('p', { className: 'pp-opening-note' }, active.format + ' · Unranked'),
         h(PracticeContext.Provider, { value: complete }, h(Board, { key: attempt, puzzle: active })),
         h('div', { className: 'pp-practice-tools' },
-          h('button', { type: 'button', onClick: () => setAttempt(i => i + 1) }, 'Restart practice'),
+          h(ConfirmButton, { game, question: 'Restart this practice puzzle?', detail: 'Your practice progress will be cleared. Daily standings are unaffected.', action: 'Restart practice', onConfirm: () => setAttempt(i => i + 1) }, 'Restart practice'),
           h('button', { type: 'button', onClick: () => setActive(null) }, 'Choose another puzzle')))
       : h('form', { className: 'pp-practice-picker', onSubmit: e => {
         e.preventDefault();

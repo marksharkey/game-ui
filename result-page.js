@@ -37,7 +37,7 @@ function ResultReview({ label, children, load }) {
 }
 
 function ResultPage({ game, date, format, outcome = 'completed', practice = false, message, stats = [],
-  posting, review, loadReview, reviewLabel = 'Review my puzzle', reviewHref, children, extraActions,
+  saved = true, posting, review, loadReview, reviewLabel = 'Review my puzzle', reviewHref, children, extraActions,
   leaderboardHref = '/leaderboard', onChoosePractice }) {
   const heading = React.useRef(null);
   React.useEffect(() => { heading.current?.focus(); }, []);
@@ -50,7 +50,7 @@ function ResultPage({ game, date, format, outcome = 'completed', practice = fals
       message && h('p', null, message),
       values.length > 0 && h('dl', { className: 'pp-result-stats' }, values.map(([label, value]) =>
         h('div', { key: label }, h('dt', null, label), h('dd', null, value)))),
-      practice && h('p', null, 'Practice results stay off the leaderboard.'),
+      practice ? h('p', null, 'Practice results stay off the leaderboard.') : saved && h('p', { className: 'pp-save-status' }, 'Your result is saved.'),
       posting && h('div', { className: 'pp-result-posting', 'aria-live': 'polite' }, posting),
       h('div', { className: 'pp-result-actions' }, practice ?
         h('button', { type: 'button', className: 'pp-result-primary', onClick: onChoosePractice }, 'Choose another practice puzzle') :
