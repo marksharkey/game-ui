@@ -216,7 +216,7 @@ function AlreadyPlayedPage({ game, title = 'You already played today!', message 
 }
 
 function LeaderboardFooter() {
-  return h('footer', { className: 'pp-leaderboard-footer' }, 'PrecisionPros Games');
+  return h(require('./family-footer'), { game: 'PrecisionPros Games' });
 }
 
 function LeaderboardPanel({ game, subtitle, dateSelector, children }) {
@@ -233,8 +233,7 @@ function LeaderboardFrame({ game, title = 'Leaderboard', links = [], currentGame
       h(GameHeader, { game, title, links, currentGameKey }),
       dateSelector,
       showPrePlayBanner && h(PrePlayBanner, { game, playHref, howToPlayHref }),
-      children,
-      h(LeaderboardFooter)
+      children
     )
   );
 }

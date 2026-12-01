@@ -1,0 +1,28 @@
+footer.pp-family-footer {
+  box-sizing: border-box;
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 1.25rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: .25rem 1rem calc(.5rem + max(env(safe-area-inset-bottom, 0px), var(--pp-board-controls-height, 0px)));
+  border: 0;
+  background: #f5f7f5;
+  color: #41574a;
+  font: 500 .875rem/1.4 system-ui, sans-serif;
+  text-align: center;
+}
+.pp-family-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.pp-family-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pp-support-address { flex-basis: 100%; overflow-wrap: anywhere; }
