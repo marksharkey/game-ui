@@ -1,0 +1,35 @@
+const React = require('react');
+const Frame = require('./puzzle-page-frame');
+const h = React.createElement;
+
+function PracticeFrame({ game, date, dateLabel, children }) {
+  return h(Frame, { game, date, dateLabel,
+    firstLink: h('a', { href: '/' }, 'Back to puzzle'),
+    extraLinks: h('a', { href: '/how-to-play' }, 'How to play'),
+  }, h('h2', { className: 'pp-how-to-title' }, 'Practice'),
+    h('div', { className: 'pp-practice-content' }, children));
+}
+
+function PracticePage({ game, puzzles, Board }) {
+  const [choice, setChoice] = React.useState(puzzles[0].date);
+  const [active, setActive] = React.useState(null);
+  const [attempt, setAttempt] = React.useState(0);
+  return h('main', { className: 'pp-practice-page' },
+    h(PracticeFrame, { game, date: active?.date },
+      active ? h(React.Fragment, null,
+        h('p', { className: 'pp-opening-note' }, active.format + ' · Unranked'),
+        h(Board, { key: attempt, puzzle: active }),
+        h('div', { className: 'pp-practice-tools' },
+          h('button', { type: 'button', onClick: () => setAttempt(i => i + 1) }, 'Restart practice'),
+          h('button', { type: 'button', onClick: () => setActive(null) }, 'Choose another puzzle')))
+      : h('form', { className: 'pp-practice-picker', onSubmit: e => {
+        e.preventDefault();
+        setActive(puzzles.find(p => p.date === choice));
+      } }, h('p', null, 'Play a past puzzle. Practice results stay off the leaderboard.'),
+      h('label', null, 'Practice puzzle', h('select', { value: choice, onChange: e => setChoice(e.target.value) },
+        puzzles.map(p => h('option', { key: p.date, value: p.date },
+          new Date(p.date + 'T12:00:00Z').toLocaleDateString('en-US', {timeZone:'America/Phoenix'}) + ' · ' + p.format)))),
+      h('div', { className: 'pp-opening-action' }, h('button', { type: 'submit' }, 'Start practice')))));
+}
+
+module.exports = { PracticePage, PracticeFrame };

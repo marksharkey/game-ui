@@ -63,3 +63,13 @@
 .pp-opening .pp-how-to-content li { margin: .4rem 0; }
 .pp-opening .pp-how-to-content .pp-opening-highlight { margin: .8rem 0; }
 .pp-opening .pp-how-to-content .pp-opening-highlight p { margin: .2rem 0 0; }
+
+.pp-practice-picker label { display: grid; gap: .35rem; font-weight: 650; }
+.pp-practice-content select, .pp-practice-content input { max-width: 100%; min-width: 0; box-sizing: border-box; padding: .55rem; font: inherit; }
+.pp-practice-picker .pp-opening-action { margin-top: 1rem; }
+.pp-practice-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.pp-practice-content button { cursor: pointer; }
+.pp-practice-tools button, .pp-practice-submit { background: white; color: #22312c; border: 1px solid #a7b3ab; border-radius: .45rem; font: 600 .95rem/1.35 system-ui,sans-serif; padding: .55rem .75rem; }
+.pp-practice-content button:disabled { cursor: default; opacity: .6; }
+.pp-practice-content fieldset { min-width: 0; margin-inline: 0; }
+.pp-practice-content .practice-result { font-weight: 700; color: #245836; }
