@@ -3,8 +3,8 @@ const BoardHeading = require('./board-heading');
 const Frame = require('./puzzle-page-frame');
 const h = React.createElement;
 
-function PracticeFrame({ game, date, dateLabel, children }) {
-  return h(Frame, { game, tagline: '', heading: h(BoardHeading, { game, date, dateLabel, practice: true }),
+function PracticeFrame({ game, date, dateLabel, playing = false, children }) {
+  return h(Frame, { game, showNavigation: !playing, tagline: '', heading: h(BoardHeading, { game, date, dateLabel, practice: true }),
     firstLink: h('a', { href: '/' }, 'Back to puzzle'),
     extraLinks: h('a', { href: '/how-to-play' }, 'How to play'),
   },
@@ -16,7 +16,7 @@ function PracticePage({ game, puzzles, Board }) {
   const [active, setActive] = React.useState(null);
   const [attempt, setAttempt] = React.useState(0);
   return h('main', { className: 'pp-practice-page' },
-    h(PracticeFrame, { game, date: active?.date },
+    h(PracticeFrame, { game, date: active?.date, playing: Boolean(active) },
       active ? h(React.Fragment, null,
         h('p', { className: 'pp-opening-note' }, active.format + ' · Unranked'),
         h(Board, { key: attempt, puzzle: active }),

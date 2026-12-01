@@ -2,7 +2,7 @@ const React = require('react');
 const h = React.createElement;
 
 function PuzzlePageFrame({ game, date, dateLabel, tagline = game.tagline, children, firstLink, heading,
-  leaderboardHref = '/leaderboard', extraLinks }) {
+  leaderboardHref = '/leaderboard', extraLinks, showNavigation = true }) {
   const day = date ? new Date(date + 'T12:00:00Z') : new Date();
   const displayDate = dateLabel || day.toLocaleDateString('en-US', {
     month: 'numeric', day: 'numeric', year: 'numeric', timeZone: 'America/Phoenix',
@@ -17,7 +17,7 @@ function PuzzlePageFrame({ game, date, dateLabel, tagline = game.tagline, childr
       h('div', { className: 'pp-opening-meta' }, displayDate)),
     tagline && h('p', { className: 'pp-opening-tagline' }, tagline),
     children,
-    h('nav', { className: 'pp-opening-links', 'aria-label': 'Puzzle information' }, firstLink,
+    showNavigation && h('nav', { className: 'pp-opening-links', 'aria-label': 'Puzzle information' }, firstLink,
       h('a', { href: leaderboardHref }, 'Leaderboard'), extraLinks));
 }
 module.exports = PuzzlePageFrame;

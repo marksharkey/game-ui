@@ -174,7 +174,7 @@ function HubGameShortcuts({ currentGameKey, contextUrl, playerName = '', homeHre
 function GameHeader({ game, boardDate, compact = false, currentGameKey, homeHref, homeLabel = '← Games Hub', title = '', contextUrl }) {
   return h('header', { className: 'pp-game-header', style: { '--pp-accent': game.accent } },
     boardDate ? h(BoardHeading, { game, date: boardDate }) : h('div', { className: 'pp-game-header-top' }, h(GameBrand, { game, size: 'header' }), title && h('h1', null, title)),
-    compact ? h(CompactNavigation, { homeHref }) : h(HubGameShortcuts, { currentGameKey: currentGameKey || game.key, homeHref, homeLabel, contextUrl })
+    !boardDate && (compact ? h(CompactNavigation, { homeHref }) : h(HubGameShortcuts, { currentGameKey: currentGameKey || game.key, homeHref, homeLabel, contextUrl }))
   );
 }
 
