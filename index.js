@@ -225,10 +225,7 @@ function LeaderboardFrame({ game, title = 'Leaderboard', links = [], currentGame
       h(GameHeader, { game, title, links, currentGameKey }),
       dateSelector,
       showPrePlayBanner ? h(PrePlayBanner, { game, playHref, message: lockedMessage }) : children,
-      records && (showPrePlayBanner
-        ? h('details', { className: 'pp-leaderboard-records' },
-          h('summary', null, 'Weekly and all-time standings'), records)
-        : records)
+      !showPrePlayBanner && records
     )
   );
 }
