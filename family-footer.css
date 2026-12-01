@@ -26,3 +26,5 @@ footer.pp-family-footer {
 }
 .pp-family-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .pp-support-address { flex-basis: 100%; overflow-wrap: anywhere; }
+
+.pp-family-footer .pp-release-label { color: #53645d; font: 500 .75rem/1.5 system-ui, sans-serif; white-space: nowrap; }
