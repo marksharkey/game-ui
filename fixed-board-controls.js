@@ -7,11 +7,13 @@ function FixedBoardControls(props) {
     const element = ref.current;
     const style = document.documentElement.style;
     const update = () => style.setProperty('--pp-board-controls-height', element.getBoundingClientRect().height + 'px');
-    const observer = new ResizeObserver(update);
     update();
-    observer.observe(element);
+    const observer = window.ResizeObserver && new window.ResizeObserver(update);
+    if (observer) observer.observe(element);
+    else window.addEventListener('resize', update);
     return () => {
-      observer.disconnect();
+      if (observer) observer.disconnect();
+      else window.removeEventListener('resize', update);
       style.removeProperty('--pp-board-controls-height');
     };
   }, []);

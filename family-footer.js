@@ -16,7 +16,7 @@ function FamilyFooter({ game, hubHref = window.location.origin }) {
   // Some games navigate without remounting the page shell.
   const refreshSubject = event => { event.currentTarget.href = supportHref(game); };
   return h('footer', { className: 'pp-family-footer' },
-    h('a', { href: new URL('/privacy.html', hubHref).href, referrerPolicy: 'no-referrer' }, 'Privacy policy'),
+    h('a', { href: new URL('/privacy.html', hubHref).href, target: game === 'Games Hub' ? undefined : '_blank', rel: 'noopener noreferrer' }, 'Privacy policy'),
     h('a', { href: supportHref(game), onFocus: refreshSubject, onContextMenu: refreshSubject,
       onClick: event => { refreshSubject(event); setShowAddress(true); } }, 'Contact support'),
     showAddress && h('span', { className: 'pp-support-address', role: 'status' }, address));
