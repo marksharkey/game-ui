@@ -6,6 +6,7 @@ function HowToPlayPage({ game, date, dateLabel, backHref = '/', leaderboardHref,
   return h(PuzzlePageFrame, {
     game, date, dateLabel, leaderboardHref, extraLinks,
     firstLink: h('a', { href: backHref }, 'Back to puzzle'),
-  }, h('h2', { className: 'pp-how-to-title' }, 'How to play'), children);
+  }, h('h2', { className: 'pp-how-to-title' }, 'How to play'),
+    h('div', { className: 'pp-how-to-content' }, children));
 }
 module.exports = HowToPlayPage;

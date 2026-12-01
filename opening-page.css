@@ -55,3 +55,11 @@
   .pp-opening .pp-opening-badge { min-width: 32px; height: 32px; font-size: 1rem; }
   .pp-opening .pp-opening-brand h1 { font-size: 1.25rem; }
 }
+
+.pp-opening .pp-how-to-content { color: #23332d; font: 400 1rem/1.55 system-ui, sans-serif; }
+.pp-opening .pp-how-to-content p { margin: 0 0 .75rem; color: inherit; font: inherit; }
+.pp-opening .pp-how-to-content h3 { margin: 1.25rem 0 .35rem; font: 700 1.05rem/1.4 system-ui, sans-serif; color: inherit; }
+.pp-opening .pp-how-to-content ol { padding-inline-start: 1.65rem; list-style: decimal; }
+.pp-opening .pp-how-to-content li { margin: .4rem 0; }
+.pp-opening .pp-how-to-content .pp-opening-highlight { margin: .8rem 0; }
+.pp-opening .pp-how-to-content .pp-opening-highlight p { margin: .2rem 0 0; }
