@@ -5,7 +5,6 @@
 .pp-game-brand-wordmark span:nth-child(2){color:var(--pp-accent);font-weight:900}.pp-game-brand-wordmark-suffix{color:#263d4d!important;font-weight:700!important;margin-left:0}.pp-game-brand-wordmark-has-suffix{font-size:1.15rem}.pp-game-brand-wordmark-has-suffix span:first-child{font-weight:700}
 .pp-game-link[data-game="wordprofinder"] b{color:#000;min-width:27px;font-size:.57rem}
 .pp-game-header{display:block!important}
-.pp-preplay-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;margin:0 0 20px;padding:12px 16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;box-sizing:border-box;color:#1e40af;font-size:.85rem;line-height:1.35}.pp-preplay-message{flex:1}.pp-preplay-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}.pp-preplay-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:5px 10px;border-radius:6px;font-size:.75rem;font-weight:700;text-decoration:none;white-space:nowrap}.pp-preplay-primary{background:var(--pp-accent);color:#fff}.pp-preplay-secondary{border:1px solid #93c5fd;background:#fff;color:#1e40af}@media(max-width:560px){.pp-preplay-banner{align-items:stretch;flex-direction:column;text-align:center}.pp-preplay-actions{justify-content:center}.pp-preplay-actions a{flex:1}}
 .pp-leaderboard-footer{padding:4px 0 8px;color:#8a948c;font-size:.78rem;text-align:center}
 .pp-game-header-home{margin-top:8px;line-height:1.25}
 .pp-game-header .pp-game-home-link{display:inline!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;flex:0 1 auto!important;margin:0!important;padding:2px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--pp-accent)!important;font-size:.8rem!important;font-weight:700!important;text-decoration:none!important;white-space:normal}
@@ -20,9 +19,6 @@
 .pp-leaderboard-page{min-height:100vh;background:#f4f4f4;padding:32px 16px 50px;box-sizing:border-box}
 .pp-leaderboard-container{width:100%;max-width:680px;margin:0 auto}
 @media(max-width:480px){.pp-leaderboard-page{padding-top:20px}}
-.pp-preplay-banner{height:72px;min-height:72px}
-.pp-preplay-actions a{width:96px;height:32px;min-height:32px;padding:0;box-sizing:border-box;line-height:1}
-@media(max-width:560px){.pp-preplay-banner{height:108px;min-height:108px;justify-content:center}.pp-preplay-message{flex:0 0 auto}.pp-preplay-actions{width:100%;max-width:208px}.pp-preplay-actions a{flex:1 1 0}}
 
 .pp-family .pp-family-hub-link,
 .pp-game-compact-nav a,
@@ -40,3 +36,29 @@
 }
 
 .pp-date-selector button:disabled { opacity: .5; cursor: default; }
+
+.pp-locked-leaderboard {
+  box-sizing: border-box;
+  padding: 1rem 1.25rem .5rem;
+  margin: 0 0 1rem;
+  border: 1px solid #d8dfda;
+  border-left: 4px solid var(--pp-accent);
+  border-radius: .65rem;
+  background: white;
+  color: #24342d;
+  text-align: left;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+}
+.pp-locked-leaderboard h2 { margin: 0 0 .25rem; color: inherit; font: 700 1.25rem/1.3 system-ui, sans-serif; }
+.pp-locked-leaderboard p { margin: 0; color: inherit; font: inherit; }
+.pp-locked-leaderboard a, .pp-leaderboard-records > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  color: #344f42;
+  font: 650 .95rem/1.4 system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.pp-locked-leaderboard a { display: inline-flex; align-items: center; }
+.pp-leaderboard-records > summary { padding: .7rem .25rem; cursor: pointer; }
+.pp-locked-leaderboard a:focus-visible, .pp-leaderboard-records > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

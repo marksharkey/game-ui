@@ -186,15 +186,7 @@ function DateSelector({ dateLabel, onPrevious, onNext, onToday, showToday = fals
   );
 }
 
-function PrePlayBanner({ game, playHref, howToPlayHref }) {
-  return h('div', { className: 'pp-preplay-banner', style: { '--pp-accent': game.accent } },
-    h('div', { className: 'pp-preplay-message' }, h('strong', null, '🔒 Today\'s results are hidden until you play.')),
-    h('div', { className: 'pp-preplay-actions' },
-      playHref && h('a', { className: 'pp-preplay-primary', href: playHref }, 'Play Now'),
-      howToPlayHref && h('a', { className: 'pp-preplay-secondary', href: howToPlayHref }, 'How to Play')
-    )
-  );
-}
+const PrePlayBanner = require('./locked-leaderboard');
 
 function AlreadyPlayedPage({ game, title = 'You already played today!', message = 'Come back tomorrow for a new puzzle.', detail = '', icon = '✅', leaderboardHref, homeHref }) {
   return h('main', { className: 'pp-status-page', style: { '--pp-accent': game.accent } },
@@ -227,13 +219,16 @@ function LeaderboardPanel({ game, subtitle, dateSelector, children }) {
   );
 }
 
-function LeaderboardFrame({ game, title = 'Leaderboard', links = [], currentGameKey, dateSelector, showPrePlayBanner = false, playHref, howToPlayHref, children }) {
+function LeaderboardFrame({ game, title = 'Leaderboard', links = [], currentGameKey, dateSelector, showPrePlayBanner = false, playHref, lockedMessage, records, children }) {
   return h('main', { className: 'pp-leaderboard-page', style: { '--pp-accent': game.accent } },
     h('div', { className: 'pp-leaderboard-container' },
       h(GameHeader, { game, title, links, currentGameKey }),
       dateSelector,
-      showPrePlayBanner && h(PrePlayBanner, { game, playHref, howToPlayHref }),
-      children
+      showPrePlayBanner ? h(PrePlayBanner, { game, playHref, message: lockedMessage }) : children,
+      records && (showPrePlayBanner
+        ? h('details', { className: 'pp-leaderboard-records' },
+          h('summary', null, 'Weekly and all-time standings'), records)
+        : records)
     )
   );
 }
