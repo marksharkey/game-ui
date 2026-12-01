@@ -22,6 +22,7 @@
 .pp-opening .pp-opening-brand h1 { margin: 0; color: #22312c; font: 650 clamp(1.55rem, 5vw, 2.1rem)/1.15 system-ui, sans-serif; letter-spacing: -.04em; }
 .pp-opening-brand h1 span { color: color-mix(in srgb, var(--opening-accent) 78%, #17241d); font-weight: 850; }
 .pp-opening .pp-opening-meta { display: grid; justify-items: end; gap: 3px; margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: #53635c; font-size: .9rem; }
+.pp-opening .pp-how-to-title { margin: 20px 0 12px; color: #22312c; font: 700 1.35rem/1.3 system-ui, sans-serif; }
 .pp-opening .pp-opening-objective { margin: 20px 0 16px; font-size: 1.1rem; line-height: 1.5; color: #23332d; }
 .pp-opening .pp-opening-highlight { border-left: 3px solid var(--opening-accent); background: #f4f6f4; padding: 10px 14px; margin: 14px 0; }
 .pp-opening .pp-opening-highlight > strong { display: block; font: 700 1rem/1.4 system-ui, sans-serif; color: #23332d; }
