@@ -67,7 +67,7 @@
   width: 100%; min-width: 0; box-sizing: border-box; padding: 6px 0;
   color: #22312c; text-align: left; font-family: system-ui, sans-serif;
 }
-.pp-board-heading .pp-board-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pp-board-heading .pp-board-brand { display: flex; align-items: center; gap: 8px; flex: none; }
 .pp-board-heading .pp-board-icon {
   display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 7px;
   background: var(--board-accent); color: white; font: 800 1rem/1 system-ui, sans-serif;
@@ -80,6 +80,7 @@
 .pp-board-heading .pp-board-meta { text-align: right; color: #53635c; font: 500 .85rem/1.35 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 .pp-board-heading .pp-board-meta time { white-space: nowrap; }
 @media (max-width: 370px) {
+  .pp-practice-page .pp-opening { padding-inline: 10px; }
   .pp-board-heading .pp-board-brand { gap: 5px; }
   .pp-board-heading .pp-board-icon { flex-basis: 26px; height: 26px; font-size: .8rem; }
   .pp-board-heading .pp-board-meta { font-size: .75rem; }
