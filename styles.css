@@ -143,3 +143,14 @@
 .pp-result button { cursor: pointer; }
 .pp-result .pp-result-review { margin-top: 1rem; }
 .pp-result .pp-result-review > summary { cursor: pointer; font-weight: 650; padding-block: .55rem; }
+
+.pp-result .pp-result-format::first-letter { text-transform: uppercase; }
+.pp-result .pp-result-actions button:not(.pp-result-primary), .pp-result fieldset button,
+.pp-result section[aria-label="Post your time"] button {
+  padding: .55rem .8rem; min-height: 44px; border: 1px solid #a7b3ab; border-radius: .5rem;
+  color: #22312c; background: white; font: 600 .95rem/1.3 system-ui,sans-serif;
+}
+.pp-result fieldset { border: 1px solid #dce6e0; border-radius: .5rem; margin: 1rem 0; padding: .7rem; }
+.pp-result fieldset button { margin: .2rem .4rem .2rem 0; }
+.pp-result button:disabled { opacity: .6; }
+.pp-result .pp-result-review { overflow-x: auto; }

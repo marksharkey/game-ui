@@ -14,13 +14,14 @@ function PracticeFrame({ game, date, dateLabel, playing = false, children }) {
     h('div', { className: 'pp-practice-content' }, children));
 }
 
-function PracticePage({ game, puzzles, Board }) {
+function PracticePage({ game, puzzles, Board, renderReview }) {
   const [choice, setChoice] = React.useState(puzzles[0].date);
   const [active, setActive] = React.useState(null);
   const [attempt, setAttempt] = React.useState(0);
   const [result, finish] = usePracticeResult();
   const complete = React.useCallback(details => finish({ date: active.date, format: active.format, ...details }), [active, finish]);
   if (result) return h('main', null, h(ResultPage, { game, practice: true, outcome: 'practice', ...result,
+    review: renderReview && result.board ? renderReview(result.board, puzzles.find(p => p.date === result.date)) : result.review,
     onChoosePractice: () => { setActive(null); finish(null); } }));
   return h('main', { className: 'pp-practice-page' },
     h(PracticeFrame, { game, date: active?.date, playing: Boolean(active) },
