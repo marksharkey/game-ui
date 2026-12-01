@@ -1,5 +1,7 @@
 const React = require('react');
 const BoardHeading = require('./board-heading');
+const ResultPage = require('./result-page');
+const { PracticeContext, usePracticeResult } = require('./practice-outcome');
 const Frame = require('./puzzle-page-frame');
 const { formatPuzzleDate } = require('./puzzle-date');
 const h = React.createElement;
@@ -16,11 +18,15 @@ function PracticePage({ game, puzzles, Board }) {
   const [choice, setChoice] = React.useState(puzzles[0].date);
   const [active, setActive] = React.useState(null);
   const [attempt, setAttempt] = React.useState(0);
+  const [result, finish] = usePracticeResult();
+  const complete = React.useCallback(details => finish({ date: active.date, format: active.format, ...details }), [active, finish]);
+  if (result) return h('main', null, h(ResultPage, { game, practice: true, outcome: 'practice', ...result,
+    onChoosePractice: () => { setActive(null); finish(null); } }));
   return h('main', { className: 'pp-practice-page' },
     h(PracticeFrame, { game, date: active?.date, playing: Boolean(active) },
       active ? h(React.Fragment, null,
         h('p', { className: 'pp-opening-note' }, active.format + ' · Unranked'),
-        h(Board, { key: attempt, puzzle: active }),
+        h(PracticeContext.Provider, { value: complete }, h(Board, { key: attempt, puzzle: active })),
         h('div', { className: 'pp-practice-tools' },
           h('button', { type: 'button', onClick: () => setAttempt(i => i + 1) }, 'Restart practice'),
           h('button', { type: 'button', onClick: () => setActive(null) }, 'Choose another puzzle')))
