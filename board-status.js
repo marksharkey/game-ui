@@ -7,10 +7,11 @@ function BoardStatus({ children, milliseconds, countdown = false, resumed = fals
   React.useEffect(() => {
     if (!resumed) return;
     const dismiss = () => setDismissed(true);
-    window.addEventListener('pointerdown', dismiss, { once: true });
+    // Dismiss after activation so the notice cannot move a button between press and release.
+    window.addEventListener('click', dismiss, { once: true });
     window.addEventListener('keydown', dismiss, { once: true });
     return () => {
-      window.removeEventListener('pointerdown', dismiss);
+      window.removeEventListener('click', dismiss);
       window.removeEventListener('keydown', dismiss);
     };
   }, [resumed]);
